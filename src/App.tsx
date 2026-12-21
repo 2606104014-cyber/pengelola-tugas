@@ -31,6 +31,8 @@ import {
   X,
 } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { Sidebar } from './components/Sidebar';
 import { TaskModal } from './components/TaskModal';
 import { TaskRow } from './components/TaskRow';
@@ -616,7 +618,8 @@ function TaskManagerApp() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <PWAInstallButton />
             <button
               type="button"
               onClick={openNewTask}
@@ -962,6 +965,7 @@ function TaskManagerApp() {
           {toast}
         </div>
       )}
+      <OfflineIndicator />
     </div>
   );
 }
