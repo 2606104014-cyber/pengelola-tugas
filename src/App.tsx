@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   onAuthStateChanged,
   signInWithPopup,
@@ -974,6 +975,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <TaskManagerApp />
+      <Analytics />
     </ErrorBoundary>
   );
 }
