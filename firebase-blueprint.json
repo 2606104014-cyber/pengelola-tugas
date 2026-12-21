@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A user-owned task item with a submission deadline and completion marker.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the task owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title shown in the task list.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Subject or category label (e.g. Pemrograman Web, Kuliah, Kerja).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or submission link instructions.",
+          "maxLength": 500
+        },
+        "deadlineAt": {
+          "type": "string",
+          "description": "Submission deadline in ISO local or UTC datetime format.",
+          "minLength": 16,
+          "maxLength": 32,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d{1,3})?(Z|[+-]\\d{2}:\\d{2})?)?$"
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority level of the task.",
+          "enum": ["high", "medium", "low"]
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task has been marked as completed."
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "ISO timestamp string when completed, or empty string if incomplete.",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the task was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the task was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "notes",
+        "deadlineAt",
+        "priority",
+        "completed",
+        "completedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/Task"
+      },
+      "description": "Private tasks subcollection owned strictly by the authenticated user."
+    }
+  }
+}
